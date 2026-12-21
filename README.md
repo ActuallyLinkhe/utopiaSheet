@@ -70,7 +70,7 @@ Bug reports, suggestions and pull requests are welcome. When reporting a problem
 
 ### Commit messages
 
-Release changelogs are automatically generated from commit messages. Append one of the following suffixes to your commit message to categorize changes:
+Release changelogs are automatically generated from commit titles and descriptions. Append one of the following suffixes to the end of the title or any individual description line to categorize changes:
 
 | Suffix | Category |
 | --- | --- |
@@ -84,7 +84,19 @@ Release changelogs are automatically generated from commit messages. Append one 
 
 For example: `Added new feature [feat]`
 
-Suffixes are case-insensitive. Commits without a recognized suffix are excluded from the release changelog.
+For multiple changes in a single commit, use a separate line for each change in the commit description:
+
+```text
+Updated character sheet
+
+Added inventory management [feat]
+Fixed character loading [fix]
+Updated save format documentation [docs]
+```
+
+Each tagged line is included as a separate changelog entry linking to the same commit. Suffixes are case-insensitive. Blank lines, lines without a recognized suffix and lines ending in `[skip]` are excluded individually.
+
+A `[feat]` suffix in either the commit title or description triggers a minor version increment unless a major version increment is selected.
 
 ## License
 

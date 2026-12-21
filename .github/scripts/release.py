@@ -13,6 +13,12 @@ def run(*args):
     return subprocess.check_output(args, encoding='utf-8').strip()
 
 
+def message_lines(commits):
+    for commit, message in commits:
+        for line in message.splitlines():
+            yield commit, line
+
+
 def next_tag(previous, subjects, major):
     x, y, z = map(int, TAG.fullmatch(previous).groups())
     if major:
@@ -26,7 +32,7 @@ def next_tag(previous, subjects, major):
 
 def changelog(commits, previous, tag, base):
     entries = {key: [] for key in CATEGORIES}
-    for commit, subject in commits:
+    for commit, subject in message_lines(commits):
         match = SUFFIX.search(subject)
         if not match or match[1].lower() == 'skip':
             continue
@@ -58,8 +64,11 @@ def main():
     if not run('git', 'log', '--full-history', '--format=%H', revision, '--', 'public/'):
         print('No commits affecting public/ since the previous release. Release skipped.')
         return
-    commits = [line.split('\t', 1) for line in run('git', 'log', '--format=%H%x09%s', revision).splitlines()]
-    tag = next_tag(previous, [subject for _, subject in commits], os.environ['MAJOR_BUMP'].lower() == 'true')
+    # NUL separators preserve multiline descriptions and tabs within messages.
+    raw = run('git', 'log', '-z', '--format=%H%x00%B', revision)
+    fields = raw.removesuffix('\0').split('\0')
+    commits = list(zip(fields[::2], fields[1::2], strict=True))
+    tag = next_tag(previous, [line for _, line in message_lines(commits)], os.environ['MAJOR_BUMP'].lower() == 'true')
     if any(r['tag_name'] == tag for r in releases) or run('git', 'ls-remote', '--tags', 'origin', f'refs/tags/{tag}'):
         raise SystemExit(f'{tag} already exists.')
     Path('release-notes.md').write_text(changelog(commits, previous, tag, f'https://github.com/{repo}'), encoding='utf-8')
