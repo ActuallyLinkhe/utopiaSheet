@@ -1,6 +1,12 @@
 name: Deploy static content to Pages
 
 on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag (e.g. v2.0.0r)
+        required: true
+        type: string
   workflow_call:
     inputs:
       version:
@@ -26,13 +32,40 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      - name: Resolve deployment version
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          CALLED_VERSION: ${{ inputs.version }}
+          CALLED_COMMIT: ${{ inputs.commit }}
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && -n "$RELEASE_TAG" ]]; then
+            if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)r$ ]]; then
+              echo "Invalid official release tag." >&2
+              exit 1
+            fi
+            gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '(.isDraft or .isPrerelease) | not' | grep -qx true
+            echo "ref=refs/tags/$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+            version="${RELEASE_TAG#v}"
+            echo "version=${version%r}" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=$CALLED_COMMIT" >> "$GITHUB_OUTPUT"
+            echo "version=$CALLED_VERSION" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.commit }}
+          ref: ${{ steps.target.outputs.ref }}
+      - name: Checkout deployment tooling
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: deployment-tooling
       - name: Set website version
         env:
-          WEBSITE_VERSION: ${{ inputs.version }}
-        run: python3 .github/scripts/stamp-version.py "$WEBSITE_VERSION"
+          WEBSITE_VERSION: ${{ steps.target.outputs.version }}
+        run: python3 deployment-tooling/.github/scripts/stamp-version.py "$WEBSITE_VERSION"
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
