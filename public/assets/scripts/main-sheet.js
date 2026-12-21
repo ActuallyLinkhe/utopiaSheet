@@ -1,9 +1,9 @@
-import { showReworkNotice } from './main-rework-notice.js?v=11';
-import { SUBTRAIT_IDS } from './main-traits.js?v=11';
-import { readStorage, writeStorage, createAutosave, encodeSave, decodeSave, exportFilename, persistSave, BACKUP_KEY } from './main-storage.js?v=11';
-import { readJSON, loadLanguages, selectLanguage, lookupTranslation } from './main-language.js?v=11';
-import { RACE_STAT_KEYS, normalizeCustom as normalizeRace, raceStat, grantedState, validateRaces } from './main-races.js?v=11';
-import { CALCULATION_INPUT_IDS, setupCalculations } from './main-calculations.js?v=11';
+import { showReworkNotice } from './main-rework-notice.js?v=17';
+import { SUBTRAIT_IDS } from './main-traits.js?v=17';
+import { readStorage, writeStorage, createAutosave, encodeSave, decodeSave, exportFilename, persistSave, BACKUP_KEY } from './main-storage.js?v=17';
+import { readJSON, loadLanguages, selectLanguage, lookupTranslation } from './main-language.js?v=17';
+import { RACE_STAT_KEYS, normalizeCustom as normalizeRace, raceStat, grantedState, validateRaces } from './main-races.js?v=17';
+import { CALCULATION_INPUT_IDS, setupCalculations } from './main-calculations.js?v=17';
 
 const byId = id => document.getElementById(id);
 const AUTOSAVE_KEY = 'utopiaSheet.autosave';
@@ -13,7 +13,7 @@ const raceSelector = byId('race');
 const languageSelector = byId('language');
 const dialog = byId('custom-race-dialog');
 const subtraits = SUBTRAIT_IDS.map(byId);
-const fields = [...document.querySelectorAll('.sheet input:not([type="file"]), .sheet select:not(#language), .sheet textarea')];
+const fields = [...document.querySelectorAll('.sheet input:not([type="file"]), .sheet select:not(#language), .sheet textarea, #extra-bonuses-dialog input')];
 let racesById;
 let races;
 let languages;
@@ -84,6 +84,8 @@ function changeLanguage(id) {
     byId('notes').placeholder = translate('field.notes');
     byId('custom-race-gear').title = translate('customrace.title');
     byId('custom-race-gear').setAttribute('aria-label', translate('customrace.title'));
+    byId('extra-bonuses-gear').title = translate('bonus.title');
+    byId('extra-bonuses-gear').setAttribute('aria-label', translate('bonus.title'));
     renderRaces();
     recalculate?.();
 }
@@ -281,6 +283,7 @@ async function initialize() {
         if (document.visibilityState === 'hidden') autosave.flushPending();
     });
     byId('clear-sheet').addEventListener('click', clearSheet);
+    byId('extra-bonuses-gear').addEventListener('click', () => byId('extra-bonuses-dialog').showModal());
     byId('custom-race-gear').addEventListener('click', openCustom);
     byId('custom-race-cancel').addEventListener('click', () => dialog.close());
     byId('custom-race-form').addEventListener('submit', event => {

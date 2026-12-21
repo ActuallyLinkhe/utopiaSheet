@@ -70,3 +70,13 @@ test('duplicate custom race grants cannot masquerade as distinct grants', () => 
     invalid.customRace.defaultSubtraits = ['subtrait-speed', 'subtrait-speed'];
     assert.throws(() => decode(invalid));
 });
+
+test('resource bonuses round trip and older version 2 saves default to zero', () => {
+    const updated = encodeSave({...sample, 'shp-bonus': 4, 'stamina-bonus': 5, 'dhp-bonus': 6});
+    assert.deepEqual(updated.character.resourceBonuses, {shp:4, stam:5, dhp:6});
+    assert.equal(decode(updated)['stamina-bonus'], 5);
+    delete updated.character.resourceBonuses;
+    for (const id of ['shp-bonus','stamina-bonus','dhp-bonus']) assert.equal(decode(updated)[id], 0);
+    updated.character.resourceBonuses = {shp:'invalid'};
+    assert.throws(() => decode(updated));
+});

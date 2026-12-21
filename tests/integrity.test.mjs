@@ -33,16 +33,16 @@ test('JSON syntax and duplicate keys', () => {
 
 test('local HTML assets and module imports exist with consistent revisions', () => {
     const html = read('index.html');
-    for (const [, path] of html.matchAll(/(?:src|href)="(assets\/[^"?]+)(?:\?v=11)?"/g)) assert.ok(read(path).length);
+    for (const [, path] of html.matchAll(/(?:src|href)="(assets\/[^"?]+)(?:\?v=17)?"/g)) assert.ok(read(path).length);
     for (const file of ['main-sheet','main-storage','main-races','main-calculations','main-language','main-traits','main-last-updated','main-rework-notice']) {
         for (const [, dependency, revision] of read(`assets/scripts/${file}.js`).matchAll(/from '\.\/(main-[\w-]+\.js)(\?v=\d+)?'/g)) {
-            assert.equal(revision, '?v=11');
+            assert.equal(revision, '?v=17');
             assert.ok(read(`assets/scripts/${dependency}`).length);
         }
     }
-    assert.ok(html.includes('main-sheet.js?v=11'));
-    assert.ok(html.includes('main-sheet.css?v=11'));
-    assert.ok(html.includes('main-last-updated.js?v=11'));
+    assert.ok(html.includes('main-sheet.js?v=17'));
+    assert.ok(html.includes('main-sheet.css?v=17'));
+    assert.ok(html.includes('main-last-updated.js?v=17'));
     assert.ok(html.includes('rel="canonical" href="https://utopiasheet.neocities.org/"'));
     assert.match(read('assets/css/main-sheet.css'), /--panel-padding:\s*12px;/);
 });
@@ -59,4 +59,27 @@ test('footer links and responsive groups', () => {
     assert.ok(footer.includes('id="sheet-version"'));
     const css = read('assets/css/main-sheet.css');
     assert.match(css, /@media \(max-width: 650px\) \{\s*\.sheet-footer \.footer-item \{\s*display: block;\s*\}\s*\.sheet-footer \.footer-separator \{\s*display: none;/);
+});
+
+test('extra bonus fields are unique and EXP is in the header', () => {
+    const html = read('index.html');
+    const dialog = html.match(/<dialog id="extra-bonuses-dialog"[\s\S]*?<\/dialog>/)[0];
+    for (const id of ['constitution','effervescence','endurance','block','dodge','trait','shp','stamina','dhp','ice-resistance','shock-resistance','fire-resistance','physical-resistance','mind-resistance']) {
+        assert.ok(dialog.includes(`id="${id}-bonus"`));
+        assert.equal(html.split(`id="${id}-bonus"`).length, 2);
+    }
+    assert.match(html.match(/<header[\s\S]*?<\/header>/)[0], /id="current-exp"/);
+});
+
+test('EXP header uses neutral paired values and bonus section labels are localized', () => {
+    const html = read('index.html');
+    const header = html.match(/<header[\s\S]*?<\/header>/)[0];
+    assert.match(header, /class="identity-field header-exp"/);
+    assert.match(header, /<output id="max-exp"[^>]*>1000<\/output>/);
+    assert.match(html, /<legend data-i18n="bonus.subtraits">/);
+    for (const entry of manifest) {
+        const dictionary = parse(`assets/lang/${entry.file}`);
+        assert.ok(dictionary['bonus.resistances']);
+        assert.ok(dictionary['bonus.subtraits']);
+    }
 });

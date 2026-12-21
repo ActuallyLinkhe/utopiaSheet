@@ -16,3 +16,8 @@ test('all traits and resistances', () => {
     for (const id of ['ice','shock','fire','physical','mind']) assert.equal(r[`${id}-resistance-final`],3);
     assert.equal(signed(2), '+2');
 });
+
+test('resource bonuses increase maximums without affecting experience', () => {
+    const r = calculate({'character-level': 10, 'body-value': 3, 'mind-value': 2, 'soul-value': 4, 'constitution-final': 5, 'effervescence-final': 6, 'endurance-final': 7, 'shp-bonus': 4, 'stamina-bonus': 5, 'dhp-bonus': 6});
+    assert.deepEqual([r['max-shp'], r['max-stamina'], r['max-dhp'], r['max-exp']], [29,27,44,1000]);
+});

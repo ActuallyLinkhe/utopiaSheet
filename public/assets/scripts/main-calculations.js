@@ -1,8 +1,8 @@
-import { TRAITS, SUBTRAIT_IDS } from './main-traits.js?v=11';
+import { TRAITS, SUBTRAIT_IDS } from './main-traits.js?v=17';
 
 const RESISTANCES = ['ice', 'shock', 'fire', 'physical', 'mind'];
 export const CALCULATION_INPUT_IDS = new Set([
-    'character-level', 'body-value', 'mind-value', 'soul-value', 'trait-bonus',
+    'character-level', 'body-value', 'mind-value', 'soul-value', 'trait-bonus', 'shp-bonus', 'stamina-bonus', 'dhp-bonus',
     ...SUBTRAIT_IDS, ...SUBTRAIT_IDS.map(id => `${id}-value`),
     ...RESISTANCES.map(id => `${id}-resistance-bonus`)
 ]);
@@ -18,9 +18,9 @@ export function calculate(values, checked = {}) {
     const result = {
         'remaining-points': level - (n('body-value') + n('mind-value') + n('soul-value')),
         'max-exp': level * 100,
-        'max-shp': n('constitution-final') * n('body-value') + level,
-        'max-stamina': n('effervescence-final') * n('mind-value') + level,
-        'max-dhp': n('endurance-final') * n('soul-value') + level,
+        'max-shp': n('constitution-final') * n('body-value') + level + n('shp-bonus'),
+        'max-stamina': n('effervescence-final') * n('mind-value') + level + n('stamina-bonus'),
+        'max-dhp': n('endurance-final') * n('soul-value') + level + n('dhp-bonus'),
         'max-trait-value': 17 + level + n('trait-bonus'),
         'used-trait-value': SUBTRAIT_IDS.reduce((sum, id) => sum + n(`${id}-value`), 0)
     };
@@ -41,7 +41,7 @@ export function calculate(values, checked = {}) {
 
 export function setupCalculations(translate) {
     const byId = id => document.getElementById(id);
-    const labels = { 'max-exp': 'label.maxexp', 'max-shp': 'label.maxshp', 'max-stamina': 'label.maxstam', 'max-dhp': 'label.maxdhp' };
+    const labels = { 'max-shp': 'label.maxshp', 'max-stamina': 'label.maxstam', 'max-dhp': 'label.maxdhp' };
     const inputs = [...CALCULATION_INPUT_IDS].map(id => [id, byId(id)]);
     const raceStats = ['constitution-final', 'effervescence-final', 'endurance-final'].map(id => [id, byId(id)]);
     return function recalculate() {

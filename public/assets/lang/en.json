@@ -1,4 +1,11 @@
 {
+    "bonus.resistances": "Resistances",
+    "bonus.subtraits": "Subtraits",
+    "bonus.title": "Extra bonuses",
+    "bonus.close": "Close",
+    "bonus.shp": "SHP",
+    "bonus.dhp": "DHP",
+    "bonus.stam": "STAM",
     "race.custom": "Custom",
     "race.human": "Human",
     "race.automaton": "Automaton",

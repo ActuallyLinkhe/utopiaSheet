@@ -1,5 +1,5 @@
-import { LEGACY_FIELD_IDS } from './main-storage.js?v=11';
-import { SUBTRAIT_IDS } from './main-traits.js?v=11';
+import { LEGACY_FIELD_IDS } from './main-storage.js?v=17';
+import { SUBTRAIT_IDS } from './main-traits.js?v=17';
 export const RACE_STAT_KEYS = ['block', 'dodge', 'constitution', 'effervescence', 'endurance'];
 
 export function normalizeCustom(value, defaults) {

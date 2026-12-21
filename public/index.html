@@ -21,7 +21,7 @@
             }
         </script>
         <link href="assets/img/utopia-logo.webp" rel="icon" type="image/webp">
-        <link href="assets/css/main-sheet.css?v=11" rel="stylesheet">
+        <link href="assets/css/main-sheet.css?v=17" rel="stylesheet">
         <meta property="og:description" content="Create, customize and manage your Utopia TTRPG character sheets online. Track attributes, resources, defenses, traits and custom races, with multilingual support and local save and load functionality.">
         <meta property="og:title" content="Utopia TTRPG Sheet">
         <meta property="og:url" content="https://utopiasheet.neocities.org/">
@@ -35,10 +35,13 @@
                     <img height="80" src="assets/img/utopia-logo.webp" width="80" alt="Utopia">
                 </div>
                 <div class="identity">
-                    <label class="identity-field">
-                        <span data-i18n="label.charname">Nome:</span>
-                        <input id="character-name" type="text">
-                    </label>
+                    <div class="identity-field">
+                        <label for="character-name" data-i18n="label.charname">Nome:</label>
+                        <div class="race-controls">
+                            <input id="character-name" type="text">
+                            <button id="extra-bonuses-gear" type="button" aria-label="Extra bonuses" title="Extra bonuses">⚙</button>
+                        </div>
+                    </div>
                     <div class="identity-field">
                         <span data-i18n="label.charrace" id="race-label">Raça:</span>
                         <div class="race-controls">
@@ -50,6 +53,14 @@
                         <span data-i18n="label.charlevel">Level:</span>
                         <input id="character-level" max="100000" min="0" type="number" value="10">
                     </label>
+                    <div class="identity-field header-exp">
+                        <label for="current-exp">EXP</label>
+                        <div class="exp-values">
+                            <input max="100000" min="0" id="current-exp" name="current-exp" type="number" value="0">
+                            <span aria-hidden="true">/</span>
+                            <output id="max-exp" aria-label="Maximum EXP">1000</output>
+                        </div>
+                    </div>
                 </div>
                 <div class="actions">
                     <button class="button action-button" data-i18n="label.charsave" type="button" id="save-sheet">Save</button>
@@ -67,18 +78,15 @@
                         <div class="stat-grid stat-grid-three">
                             <div class="color-theme-blue">
                                 <output class="attribute-value" id="constitution-final">0</output>
-                                <label data-i18n="label.con" for="constitution-bonus">Constituição</label>
-                                <input id="constitution-bonus" max="100" min="0" name="constitution-bonus" type="number" value="0">
+                                <span data-i18n="label.con">Constituição</span>
                             </div>
                             <div class="color-theme-gold">
                                 <output class="attribute-value" id="effervescence-final">0</output>
-                                <label data-i18n="label.eff" for="effervescence-bonus">Efervescência</label>
-                                <input id="effervescence-bonus" max="100" min="0" name="effervescence-bonus" type="number" value="0">
+                                <span data-i18n="label.eff">Efervescência</span>
                             </div>
                             <div class="color-theme-green">
                                 <output class="attribute-value" id="endurance-final">0</output>
-                                <label data-i18n="label.end" for="endurance-bonus">Resistência</label>
-                                <input id="endurance-bonus" max="100" min="0" name="endurance-bonus" type="number" value="0">
+                                <span data-i18n="label.end">Resistência</span>
                             </div>
                         </div>
                         <div class="stat-grid stat-grid-four">
@@ -103,10 +111,6 @@
                     <!-- Resources -->
                     <section class="panel resources">
                         <h2 class="section-title" data-i18n="label.stats">Recursos</h2>
-                        <div class="resource-row color-theme-red">
-                            <input max="100000" min="0" id="current-exp" name="current-exp" type="number" value="0" aria-labelledby="max-exp">
-                            <output id="max-exp">EXP Max: 1000</output>
-                        </div>
                         <div class="resource-row color-theme-blue">
                             <input max="100000" min="0" id="current-shp" name="current-shp" type="number" value="10" aria-labelledby="max-shp">
                             <output id="max-shp">SHP Max: 10</output>
@@ -125,51 +129,40 @@
                         <h2 class="section-title" data-i18n="label.defenses">Defesas</h2>
                         <div class="defense-grid">
                             <div>
-                                <label data-i18n="label.iceres" for="ice-resistance-bonus">Gelo</label>
+                                <span data-i18n="label.iceres">Gelo</span>
                                 <output class="resistance-value" id="ice-resistance-final">1</output>
-                                <input id="ice-resistance-bonus" max="100" min="0" name="ice-resistance-bonus" type="number" value="0">
                             </div>
                             <div>
-                                <label data-i18n="label.shockres" for="shock-resistance-bonus">Choque</label>
+                                <span data-i18n="label.shockres">Choque</span>
                                 <output class="resistance-value" id="shock-resistance-final">1</output>
-                                <input id="shock-resistance-bonus" max="100" min="0" name="shock-resistance-bonus" type="number" value="0">
                             </div>
                             <div>
-                                <label data-i18n="label.fireres" for="fire-resistance-bonus">Fogo</label>
+                                <span data-i18n="label.fireres">Fogo</span>
                                 <output class="resistance-value" id="fire-resistance-final">1</output>
-                                <input id="fire-resistance-bonus" max="100" min="0" name="fire-resistance-bonus" type="number" value="0">
                             </div>
                             <div>
-                                <label data-i18n="label.physres" for="physical-resistance-bonus">Físico</label>
+                                <span data-i18n="label.physres">Físico</span>
                                 <output class="resistance-value" id="physical-resistance-final">1</output>
-                                <input id="physical-resistance-bonus" max="100" min="0" name="physical-resistance-bonus" type="number" value="0">
                             </div>
                             <div>
-                                <label data-i18n="label.mindres" for="mind-resistance-bonus">Mente</label>
+                                <span data-i18n="label.mindres">Mente</span>
                                 <output class="resistance-value" id="mind-resistance-final">1</output>
-                                <input id="mind-resistance-bonus" max="100" min="0" name="mind-resistance-bonus" type="number" value="0">
                             </div>
                         </div>
                         <div class="defense-row color-theme-gold">
                             <div class="defense-label">
-                                <label data-i18n="label.block" for="block-bonus">Bloqueio</label>
+                                <span data-i18n="label.block">Bloqueio</span>
                             </div>
                             <div class="defense-value">
                                 <output id="block-final">0d4</output>
                             </div>
-                            <div>
-                                <input id="block-bonus" max="100" min="0" name="block-bonus" type="number" value="0">
-                            </div>
                         </div>
                         <div class="defense-row color-theme-gold">
                             <div class="defense-label">
-                                <label data-i18n="label.dodge" for="dodge-bonus">Esquiva</label>
+                                <span data-i18n="label.dodge">Esquiva</span>
                             </div>
                             <div class="defense-value">
                                 <output id="dodge-final">0d12</output>
-                            </div>
-                            <div>
-                                <input id="dodge-bonus" max="100" min="0" name="dodge-bonus" type="number" value="0">
                             </div>
                         </div>
                     </section>
@@ -432,10 +425,6 @@
                                 <output id="used-trait-value">12</output>
                                 <p data-i18n="label.usedtrait">Atual</p>
                             </div>
-                            <div>
-                                <input id="trait-bonus" max="100" min="0" type="number" value="0">
-                                <label data-i18n="label.bonustrait" for="trait-bonus">Bonus</label>
-                            </div>
                         </div>
                     </section>
                 </div>
@@ -449,13 +438,90 @@
             <footer class="sheet-footer">
                 <span class="footer-item">made by <a href="https://actuallylinkhe.neocities.org/" id="creator-link">ActuallyLinkhe</a></span>
                 <span class="footer-separator" aria-hidden="true"> - </span>
-                <span class="footer-item">version <span id="sheet-version">0.0.0</span></span>
+                <span class="footer-item">version <span id="sheet-version">2.0.0</span></span>
                 <span class="footer-separator" aria-hidden="true"> - </span>
                 <span class="footer-item">last updated <a href="https://github.com/ActuallyLinkhe/utopiaSheet/" id="display-date">unavailable</a></span>
                 <span class="footer-separator" aria-hidden="true"> - </span>
                 <span class="footer-item"><a href="https://github.com/ActuallyLinkhe/utopiaSheet/issues">report issues here</a></span>
             </footer>
         </div>
+        <dialog id="extra-bonuses-dialog" data-nosnippet aria-labelledby="extra-bonuses-title">
+            <h2 id="extra-bonuses-title" data-i18n="bonus.title">Extra bonuses</h2>
+            <fieldset>
+                <legend data-i18n="label.charattributes"></legend>
+                <label for="constitution-bonus">
+                    <span data-i18n="label.con"></span>
+                    <input id="constitution-bonus" max="100" min="0" name="constitution-bonus" type="number" value="0">
+                </label>
+                <label for="effervescence-bonus">
+                    <span data-i18n="label.eff"></span>
+                    <input id="effervescence-bonus" max="100" min="0" name="effervescence-bonus" type="number" value="0">
+                </label>
+                <label for="endurance-bonus">
+                    <span data-i18n="label.end"></span>
+                    <input id="endurance-bonus" max="100" min="0" name="endurance-bonus" type="number" value="0">
+                </label>
+            </fieldset>
+            <fieldset>
+                <legend data-i18n="label.stats"></legend>
+                <label for="shp-bonus">
+                    <span data-i18n="bonus.shp"></span>
+                    <input id="shp-bonus" type="number" min="0" max="100000" value="0">
+                </label>
+                <label for="dhp-bonus">
+                    <span data-i18n="bonus.dhp"></span>
+                    <input id="dhp-bonus" type="number" min="0" max="100000" value="0">
+                </label>
+                <label for="stamina-bonus">
+                    <span data-i18n="bonus.stam"></span>
+                    <input id="stamina-bonus" type="number" min="0" max="100000" value="0">
+                </label>
+            </fieldset>
+            <fieldset>
+                <legend data-i18n="label.defenses"></legend>
+                <label for="block-bonus">
+                    <span data-i18n="label.block"></span>
+                    <input id="block-bonus" max="100" min="0" name="block-bonus" type="number" value="0">
+                </label>
+                <label for="dodge-bonus">
+                    <span data-i18n="label.dodge"></span>
+                    <input id="dodge-bonus" max="100" min="0" name="dodge-bonus" type="number" value="0">
+                </label>
+            </fieldset>
+            <fieldset>
+                <legend data-i18n="bonus.resistances"></legend>
+                <label for="ice-resistance-bonus">
+                    <span data-i18n="label.iceres"></span>
+                    <input id="ice-resistance-bonus" max="100" min="0" name="ice-resistance-bonus" type="number" value="0">
+                </label>
+                <label for="shock-resistance-bonus">
+                    <span data-i18n="label.shockres"></span>
+                    <input id="shock-resistance-bonus" max="100" min="0" name="shock-resistance-bonus" type="number" value="0">
+                </label>
+                <label for="fire-resistance-bonus">
+                    <span data-i18n="label.fireres"></span>
+                    <input id="fire-resistance-bonus" max="100" min="0" name="fire-resistance-bonus" type="number" value="0">
+                </label>
+                <label for="physical-resistance-bonus">
+                    <span data-i18n="label.physres"></span>
+                    <input id="physical-resistance-bonus" max="100" min="0" name="physical-resistance-bonus" type="number" value="0">
+                </label>
+                <label for="mind-resistance-bonus">
+                    <span data-i18n="label.mindres"></span>
+                    <input id="mind-resistance-bonus" max="100" min="0" name="mind-resistance-bonus" type="number" value="0">
+                </label>
+            </fieldset>
+            <fieldset>
+                <legend data-i18n="bonus.subtraits"></legend>
+                <label for="trait-bonus">
+                    <span data-i18n="label.bonustrait"></span>
+                    <input id="trait-bonus" max="100" min="0" type="number" value="0">
+                </label>
+            </fieldset>
+            <form method="dialog">
+                <button class="button" data-i18n="bonus.close">Close</button>
+            </form>
+        </dialog>
         <!-- Custom race dialog -->
         <dialog id="custom-race-dialog" data-nosnippet aria-labelledby="custom-race-title">
             <form id="custom-race-form">
@@ -490,7 +556,7 @@
                 </div>
             </form>
         </dialog>
-        <script src="assets/scripts/main-sheet.js?v=11" type="module"></script>
-        <script src="assets/scripts/main-last-updated.js?v=11" type="module"></script>
+        <script src="assets/scripts/main-sheet.js?v=17" type="module"></script>
+        <script src="assets/scripts/main-last-updated.js?v=17" type="module"></script>
     </body>
 </html>

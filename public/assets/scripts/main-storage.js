@@ -1,4 +1,4 @@
-import { SUBTRAIT_IDS } from './main-traits.js?v=11';
+import { SUBTRAIT_IDS } from './main-traits.js?v=17';
 
 export function readStorage(key) {
     try {
@@ -173,6 +173,7 @@ const groups = {
     racialBonuses: Object.fromEntries(['block','dodge','constitution','effervescence','endurance'].map(k => [k, `${k}-bonus`])),
     resistances: Object.fromEntries(['ice','shock','fire','physical','mind'].map(k => [k, `${k}-resistance-bonus`]))
 };
+const resourceBonusFields = { shp: 'shp-bonus', stam: 'stamina-bonus', dhp: 'dhp-bonus' };
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const invalid = () => { throw new Error('label.invalidsave'); };
 function numeric(v) {
@@ -187,6 +188,7 @@ export function encodeSave(flat) {
     for (const [group, mapping] of Object.entries(groups)) {
         character[group] = Object.fromEntries(Object.entries(mapping).map(([key,id]) => [key,numeric(flat[id])]));
     }
+    character.resourceBonuses = Object.fromEntries(Object.entries(resourceBonusFields).map(([key, id]) => [key, numeric(flat[id] ?? 0)]));
     character.traitBonus = numeric(flat['trait-bonus']);
     character.subtraits = Object.fromEntries(SUBTRAIT_IDS.map(id => [id.slice(9), {
         value: numeric(flat[`${id}-value`]), selected: flat[id]?.checked === true && flat[id]?.raceGranted !== true
@@ -207,6 +209,10 @@ export function decodeSave(data, defaults, raceIds, normalizeCustom) {
         for (const [group,mapping] of Object.entries(groups)) {
             if (!object(c[group])) invalid();
             for (const [key,id] of Object.entries(mapping)) flat[id] = c[group][key];
+        }
+        if (Object.hasOwn(c, 'resourceBonuses') && !object(c.resourceBonuses)) invalid();
+        for (const [key, id] of Object.entries(resourceBonusFields)) {
+            flat[id] = c.resourceBonuses && Object.hasOwn(c.resourceBonuses, key) ? numeric(c.resourceBonuses[key]) : 0;
         }
         if (!object(c.subtraits)) invalid();
         for (const id of SUBTRAIT_IDS) {

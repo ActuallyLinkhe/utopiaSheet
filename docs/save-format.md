@@ -11,11 +11,12 @@ The modern sheet exports UTF-8 JSON with four-space indentation and a trailing n
 | `level`, `traitBonus` | Numeric field |
 | `attributes` | Object: `body`, `mind`, `soul` |
 | `resources` | Object: `exp`, `shp`, `stam`, `dhp` (current amounts) |
+| `resourceBonuses` | Optional object: `shp`, `stam`, `dhp` (flat maximum resource bonuses; missing members default to zero) |
 | `racialBonuses` | Object: `block`, `dodge`, `constitution`, `effervescence`, `endurance` |
 | `resistances` | Object: `ice`, `shock`, `fire`, `physical`, `mind` (bonuses, not totals) |
 | `subtraits` | Object keyed by subtrait ID without the `subtrait-` prefix; each entry contains `value` (numeric field) and `selected` (boolean) |
 
-Numeric fields are exported as finite numbers or the empty string for an empty input. The importer also accepts finite numeric strings. All listed fields and members are required in version 2. Unknown additional properties are ignored.
+Numeric fields are exported as finite numbers or the empty string for an empty input. The importer also accepts finite numeric strings. All listed fields and members except `resourceBonuses` and its members are required in version 2. Unknown additional properties are ignored.
 
 Subtrait keys: `speed`, `dexterity`, `power`, `fortitude`, `engineering`, `memory`, `resolve`, `awareness`, `portrayal`, `stunt`, `appeal`, `language`. `selected` records independent selection, not a checkbox checked solely by a racial grant. Trait totals, modifiers, maximum resources and other derived values are recalculated.
 
