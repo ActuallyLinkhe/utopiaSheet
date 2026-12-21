@@ -86,10 +86,6 @@ For example: `Added new feature [feat]`
 
 Suffixes are case-insensitive. Commits without a recognized suffix are excluded from the release changelog.
 
-### Releases
-
-Official releases use `vX.Y.Zr`. After the initial manually published `v2.0.0r` release, maintainers run the **Release** workflow from `main`. Releases require at least one commit affecting `public/` since the previous official release. The major checkbox increments X and resets Y and Z; otherwise a `[feat]` commit increments Y and resets Z; otherwise Z increments. Both websites deploy the released commit automatically, with the numeric version inserted into the deployed HTML. Regular pushes do not deploy. The last-updated timestamp continues to show the latest repository commit.
-
 ## License
 
 Mozilla Public License 2.0. See [LICENSE](LICENSE).
