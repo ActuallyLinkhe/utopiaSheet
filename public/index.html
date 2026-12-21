@@ -1,385 +1,496 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Utopia TTRPG Sheet</title>
-    <meta name="twitter:title" content="Utopia TTRPG Sheet">
-    <meta name="twitter:card" content="summary">
-    <meta name="description" content="Utopia TTPG character sheets on your browser.">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://actuallylinkhe.github.io/utopiaSheet/assets/img/Utopia-Logo.0b198fea612f3b3e4068.webp">
-    <meta name="twitter:description" content="Utopia TTPG character sheets on your browser.">
-    <script type="application/ld+json">
-        {
-            "@context": "http://schema.org",
-            "@type": "WebSite",
-            "name": "Utopia TTRPG Sheet",
-            "url": "https://actuallylinkhe.github.io/utopiaSheet/"
-        }
-    </script>
-    <link rel="icon" type="image/png" href="assets/img/Utopia-Logo.0b198fea612f3b3e4068.webp">
-    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/bs-theme-overrides.css">
-    <link rel="stylesheet" href="assets/css/utopia-redesign.css">
-    <script src="assets/scripts/savesheet.js"></script>
-    <script src="assets/scripts/valuereplacer.js"></script>
-    <script src="assets/scripts/basiccalcs.js"></script>
-</head>
-
-<body>
-    <div class="container">
-        <div class="row">
-            <div class="col-md-4" style="margin-right: 0px;padding-left: 12px;padding-right: 12px;">
-                <div class="row text-center justify-content-center align-items-center" style="padding-top: 0px;margin-top: 10px;">
-                    <div class="col-xl-2" style="padding-right: 0px;padding-left: 0px;"> <a href="english.html"><img src="assets/img/Utopia-Logo.0b198fea612f3b3e4068.webp" width="80" height="80"></a></div>
-                    <div class="col" style="padding-left: 0px;margin-left: 20px;padding-right: 0px;">
-                        <div class="row text-center d-xl-flex justify-content-center align-items-center justify-content-xl-center" style="margin-left: 0px;margin-right: 0px;">
-                            <div class="col-xl-9 text-start d-xl-flex justify-content-center align-items-center align-content-center align-self-center justify-content-xl-start align-items-xl-center" style="margin-top: 10px;">
-                                <p class="text-light" style="padding-bottom: 0px;margin-bottom: 0px;margin-right: 6px;">Nome:</p><input id="charName" class="form-control-sm d-xl-flex flex-shrink-1 justify-content-xl-center align-items-xl-center" type="text" style="padding-right: 0px;padding-left: 0px;padding-bottom: 0px;padding-top: 0px;">
-                            </div>
-                            <div class="col-xl-9 text-start d-xl-flex justify-content-center align-items-center align-content-center align-self-center justify-content-xl-start align-items-xl-center" style="margin-top: 10px;">
-                                <p class="text-light" style="padding-bottom: 0px;margin-bottom: 0px;margin-right: 16px;">Raça:</p><select id="raca" class="form-select-sm" name="Raça" value="0">
-                                    <option value="1" selected="">Nenhuma/Personalizada</option>
-                                    <option value="2">Humano</option>
-                                    <option value="3">Automata</option>
-                                    <optgroup label="Anões">
-                                        <option value="4">Anão de Cobre</option>
-                                        <option value="5">Anão de Ferro</option>
-                                    </optgroup>
-                                    <optgroup label="Ciborgues">
-                                        <option value="6">Ciborgue Biotécnico</option>
-                                        <option value="7">Ciborgue Cibernético</option>
-                                    </optgroup>
-                                    <optgroup label="Oxtus">
-                                        <option value="8">Oxtus Regal</option>
-                                        <option value="9">Oxtus Brazen</option>
-                                        <option value="10">Oxtus Astuto</option>
-                                    </optgroup>
-                                    <optgroup label="Elfos">
-                                        <option value="11">Elfo Solar</option>
-                                        <option value="12">Elfo Lunar</option>
-                                        <option value="13">Elfo do Crepúsculo</option>
-                                    </optgroup>
-                                    <optgroup label="Cambions">
-                                        <option value="14">Cambion Angelical</option>
-                                        <option value="15">Cambion Demoníaco</option>
-                                        <option value="16">Cambion Eldritch</option>
-                                    </optgroup>
-                                </select>
-                            </div>
-                            <div class="col-xl-9 text-start d-xl-flex justify-content-center align-items-center align-content-center align-self-center justify-content-xl-start align-items-xl-center" style="margin-top: 10px;">
-                                <p class="text-light" style="padding-bottom: 0px;margin-bottom: 0px;margin-right: 14px;">Level:</p><input id="charLvl" type="number" style="margin-top: 0px;padding-left: 0px;padding-top: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;" max="100000" min="0" value="10">
-                            </div>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>Utopia TTRPG Sheet</title>
+        <meta content="Utopia TTRPG Sheet" name="twitter:title">
+        <meta content="summary" name="twitter:card">
+        <meta content="https://utopiasheet.neocities.org/assets/img/utopia-logo.webp" name="twitter:image">
+        <meta content="Create, customize and manage your Utopia TTRPG character sheets online. Track attributes, resources, defenses, traits and custom races, with multilingual support and local save and load functionality." name="description">
+        <meta content="website" property="og:type">
+        <meta content="https://utopiasheet.neocities.org/assets/img/utopia-logo.webp" property="og:image">
+        <meta content="Create, customize and manage your Utopia TTRPG character sheets online. Track attributes, resources, defenses, traits and custom races, with multilingual support and local save and load functionality." name="twitter:description">
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": "Utopia TTRPG Sheet",
+                "url": "https://utopiasheet.neocities.org/",
+                "description": "Create, customize and manage your Utopia TTRPG character sheets online. Track attributes, resources, defenses, traits and custom races, with multilingual support and local save and load functionality."
+            }
+        </script>
+        <link href="assets/img/utopia-logo.webp" rel="icon" type="image/webp">
+        <link href="assets/css/main-sheet.css?v=11" rel="stylesheet">
+        <meta property="og:description" content="Create, customize and manage your Utopia TTRPG character sheets online. Track attributes, resources, defenses, traits and custom races, with multilingual support and local save and load functionality.">
+        <meta property="og:title" content="Utopia TTRPG Sheet">
+        <meta property="og:url" content="https://utopiasheet.neocities.org/">
+        <link rel="canonical" href="https://utopiasheet.neocities.org/">
+    </head>
+    <body>
+        <div class="sheet" data-nosnippet>
+            <!-- Character information and toolbar -->
+            <header class="sheet-header">
+                <div class="brand">
+                    <img height="80" src="assets/img/utopia-logo.webp" width="80" alt="Utopia">
+                </div>
+                <div class="identity">
+                    <label class="identity-field">
+                        <span data-i18n="label.charname">Nome:</span>
+                        <input id="character-name" type="text">
+                    </label>
+                    <div class="identity-field">
+                        <span data-i18n="label.charrace" id="race-label">Raça:</span>
+                        <div class="race-controls">
+                            <select aria-labelledby="race-label" id="race" name="race"></select>
+                            <button aria-label="Custom race" id="custom-race-gear" title="Custom race" type="button">⚙</button>
                         </div>
                     </div>
+                    <label class="identity-field">
+                        <span data-i18n="label.charlevel">Level:</span>
+                        <input id="character-level" max="100000" min="0" type="number" value="10">
+                    </label>
                 </div>
-                <div class="row text-center justify-content-center align-content-center" style="padding-top: 0px;margin-top: 17px;">
-                    <div class="col-4 text-bg-primary">
-                        <p id="conFinal" style="margin-bottom: 5px;margin-top: 5px;">0</p>
-                        <p style="margin-bottom: 5px;">Constituição</p><input id="conBonus" class="form-control-sm" type="number" style="margin-top: 0px;margin-left: 0px;margin-right: 0px;padding-right: 0px;padding-left: 0px;padding-top: 0px;padding-bottom: 0px;margin-bottom: 5px;" max="100" min="0" value="0" name="Con Bonus">
-                    </div>
-                    <div class="col-4 text-bg-secondary">
-                        <p id="effFinal" style="margin-bottom: 5px;margin-top: 5px;">0</p>
-                        <p style="margin-bottom: 5px;">Efervescência</p><input id="effBonus" class="form-control-sm" type="number" style="margin-top: 0px;margin-left: 0px;margin-right: 0px;padding-right: 0px;padding-left: 0px;padding-top: 0px;padding-bottom: 0px;margin-bottom: 5px;" max="100" min="0" value="0" name="Eff Bonus">
-                    </div>
-                    <div class="col-4 text-bg-success">
-                        <p id="resFinal" style="margin-bottom: 5px;margin-top: 5px;">0</p>
-                        <p style="margin-bottom: 5px;">Resistência</p><input id="resBonus" class="form-control-sm" type="number" style="margin-top: 0px;margin-left: 0px;margin-right: 0px;padding-right: 0px;padding-left: 0px;padding-top: 0px;padding-bottom: 0px;margin-bottom: 5px;" max="100" min="0" value="0" name="Res Bonus">
-                    </div>
+                <div class="actions">
+                    <button class="button action-button" data-i18n="label.charsave" type="button" id="save-sheet">Save</button>
+                    <button class="button action-button" data-i18n="label.charload" type="button" id="load-sheet">Load</button>
+                    <button class="button action-button" data-i18n="label.charclear" id="clear-sheet" type="button">Limpar</button>
+                    <input accept=".json" hidden id="file-input" type="file">
+                    <select aria-label="Language" class="language-selector" id="language"></select>
                 </div>
-                <div class="row text-center justify-content-evenly align-items-center align-content-center" style="padding-top: 0px;margin-top: 14px;">
-                    <div class="col-3 text-center text-bg-primary"><input id="corpoVal" class="form-control-sm" type="number" style="margin-bottom: 0px;margin-left: 0px;margin-right: 0px;padding-right: 0px;padding-left: 0px;padding-top: 0px;padding-bottom: 0px;margin-top: 5px;" max="100" min="0" value="0" name="Corpo Val">
-                        <p style="padding-bottom: 0px;margin-bottom: 5px;">Corpo</p>
-                    </div>
-                    <div class="col-3 text-bg-secondary"><input id="menteVal" class="form-control-sm" type="number" style="margin-bottom: 0px;margin-left: 0px;margin-right: 0px;padding-right: 0px;padding-left: 0px;padding-top: 0px;padding-bottom: 0px;margin-top: 5px;" max="100" min="0" value="0" name="Mente Val">
-                        <p style="padding-bottom: 0px;margin-bottom: 5px;">Mente</p>
-                    </div>
-                    <div class="col-3 text-bg-success"><input id="almaVal" class="form-control-sm" type="number" style="margin-bottom: 0px;margin-left: 0px;margin-right: 0px;padding-right: 0px;padding-left: 0px;padding-top: 0px;padding-bottom: 0px;margin-top: 5px;" max="100" min="0" value="0" name="Alma Val">
-                        <p style="padding-bottom: 0px;margin-bottom: 5px;">Alma</p>
-                    </div>
-                    <div class="col-3 text-bg-danger">
-                        <p id="pointsLeft" style="padding-bottom: 0px;margin-top: 5px;margin-bottom: 7px;">10</p>
-                        <p style="padding-bottom: 0px;margin-bottom: 5px;">Sobra</p>
-                    </div>
+            </header>
+            <main class="sheet-grid">
+                <div class="sheet-stack">
+                    <!-- Attributes -->
+                    <section class="panel stats">
+                        <h2 class="section-title" data-i18n="label.charattributes">Atributos</h2>
+                        <div class="stat-grid stat-grid-three">
+                            <div class="color-theme-blue">
+                                <output class="attribute-value" id="constitution-final">0</output>
+                                <label data-i18n="label.con" for="constitution-bonus">Constituição</label>
+                                <input id="constitution-bonus" max="100" min="0" name="constitution-bonus" type="number" value="0">
+                            </div>
+                            <div class="color-theme-gold">
+                                <output class="attribute-value" id="effervescence-final">0</output>
+                                <label data-i18n="label.eff" for="effervescence-bonus">Efervescência</label>
+                                <input id="effervescence-bonus" max="100" min="0" name="effervescence-bonus" type="number" value="0">
+                            </div>
+                            <div class="color-theme-green">
+                                <output class="attribute-value" id="endurance-final">0</output>
+                                <label data-i18n="label.end" for="endurance-bonus">Resistência</label>
+                                <input id="endurance-bonus" max="100" min="0" name="endurance-bonus" type="number" value="0">
+                            </div>
+                        </div>
+                        <div class="stat-grid stat-grid-four">
+                            <div class="color-theme-blue">
+                                <input id="body-value" max="100" min="0" name="body-value" type="number" value="0">
+                                <label data-i18n="label.body" for="body-value">Corpo</label>
+                            </div>
+                            <div class="color-theme-gold">
+                                <input id="mind-value" max="100" min="0" name="mind-value" type="number" value="0">
+                                <label data-i18n="label.mind" for="mind-value">Mente</label>
+                            </div>
+                            <div class="color-theme-green">
+                                <input id="soul-value" max="100" min="0" name="soul-value" type="number" value="0">
+                                <label data-i18n="label.soul" for="soul-value">Alma</label>
+                            </div>
+                            <div class="color-theme-red">
+                                <output id="remaining-points">10</output>
+                                <p data-i18n="label.rempoints">Sobra</p>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Resources -->
+                    <section class="panel resources">
+                        <h2 class="section-title" data-i18n="label.stats">Recursos</h2>
+                        <div class="resource-row color-theme-red">
+                            <input max="100000" min="0" id="current-exp" name="current-exp" type="number" value="0" aria-labelledby="max-exp">
+                            <output id="max-exp">EXP Max: 1000</output>
+                        </div>
+                        <div class="resource-row color-theme-blue">
+                            <input max="100000" min="0" id="current-shp" name="current-shp" type="number" value="10" aria-labelledby="max-shp">
+                            <output id="max-shp">SHP Max: 10</output>
+                        </div>
+                        <div class="resource-row color-theme-gold">
+                            <input max="100000" min="0" id="current-stamina" name="current-stamina" type="number" value="10" aria-labelledby="max-stamina">
+                            <output id="max-stamina">Stamina Max: 10</output>
+                        </div>
+                        <div class="resource-row color-theme-green">
+                            <input max="100000" min="0" id="current-dhp" name="current-dhp" type="number" value="10" aria-labelledby="max-dhp">
+                            <output id="max-dhp">DHP Max: 10</output>
+                        </div>
+                    </section>
+                    <!-- Defenses -->
+                    <section class="panel defenses">
+                        <h2 class="section-title" data-i18n="label.defenses">Defesas</h2>
+                        <div class="defense-grid">
+                            <div>
+                                <label data-i18n="label.iceres" for="ice-resistance-bonus">Gelo</label>
+                                <output class="resistance-value" id="ice-resistance-final">1</output>
+                                <input id="ice-resistance-bonus" max="100" min="0" name="ice-resistance-bonus" type="number" value="0">
+                            </div>
+                            <div>
+                                <label data-i18n="label.shockres" for="shock-resistance-bonus">Choque</label>
+                                <output class="resistance-value" id="shock-resistance-final">1</output>
+                                <input id="shock-resistance-bonus" max="100" min="0" name="shock-resistance-bonus" type="number" value="0">
+                            </div>
+                            <div>
+                                <label data-i18n="label.fireres" for="fire-resistance-bonus">Fogo</label>
+                                <output class="resistance-value" id="fire-resistance-final">1</output>
+                                <input id="fire-resistance-bonus" max="100" min="0" name="fire-resistance-bonus" type="number" value="0">
+                            </div>
+                            <div>
+                                <label data-i18n="label.physres" for="physical-resistance-bonus">Físico</label>
+                                <output class="resistance-value" id="physical-resistance-final">1</output>
+                                <input id="physical-resistance-bonus" max="100" min="0" name="physical-resistance-bonus" type="number" value="0">
+                            </div>
+                            <div>
+                                <label data-i18n="label.mindres" for="mind-resistance-bonus">Mente</label>
+                                <output class="resistance-value" id="mind-resistance-final">1</output>
+                                <input id="mind-resistance-bonus" max="100" min="0" name="mind-resistance-bonus" type="number" value="0">
+                            </div>
+                        </div>
+                        <div class="defense-row color-theme-gold">
+                            <div class="defense-label">
+                                <label data-i18n="label.block" for="block-bonus">Bloqueio</label>
+                            </div>
+                            <div class="defense-value">
+                                <output id="block-final">0d4</output>
+                            </div>
+                            <div>
+                                <input id="block-bonus" max="100" min="0" name="block-bonus" type="number" value="0">
+                            </div>
+                        </div>
+                        <div class="defense-row color-theme-gold">
+                            <div class="defense-label">
+                                <label data-i18n="label.dodge" for="dodge-bonus">Esquiva</label>
+                            </div>
+                            <div class="defense-value">
+                                <output id="dodge-final">0d12</output>
+                            </div>
+                            <div>
+                                <input id="dodge-bonus" max="100" min="0" name="dodge-bonus" type="number" value="0">
+                            </div>
+                        </div>
+                    </section>
                 </div>
-                <div class="row text-center d-flex d-xl-flex flex-row justify-content-evenly align-content-center justify-content-xl-start" style="padding-top: 0px;margin-top: 14px;">
-                    <div class="col-6 col-xl-6 text-bg-danger"><input type="number" style="margin-left: 0px;padding-left: 0px;padding-top: 0px;margin-bottom: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-top: 1px;" max="100000" min="0" value="0" name="EXP Atual"></div>
-                    <div class="col-6 text-bg-danger">
-                        <p id="maxEXP" style="padding-top: 0px;padding-bottom: 0px;margin-top: 2px;margin-bottom: 4px;">EXP Max: 1000</p>
-                    </div>
+                <div class="sheet-stack">
+                    <!-- Traits and subtraits -->
+                    <section class="panel traits">
+                        <h2 class="section-title" data-i18n="label.traitsub">Traços e subtraços</h2>
+                        <div class="trait-row trait-header">
+                            <div>
+                                <p data-i18n="label.traitname">Traço/Sub</p>
+                            </div>
+                            <div>
+                                <p data-i18n="label.traitvalue">Valor</p>
+                            </div>
+                            <div>
+                                <p data-i18n="label.traitmod">Mod</p>
+                            </div>
+                        </div>
+                        <div class="color-theme-blue trait-row main-trait">
+                            <div>
+                                <p data-i18n="label.agility">Agilidade</p>
+                            </div>
+                            <div>
+                                <output id="trait-agility-value">2</output>
+                            </div>
+                            <div>
+                                <output id="trait-agility-modifier">-2</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-blue trait-row main-trait">
+                            <div>
+                                <p data-i18n="label.strength">Força</p>
+                            </div>
+                            <div>
+                                <output id="trait-strength-value">2</output>
+                            </div>
+                            <div>
+                                <output id="trait-strength-modifier">-2</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-gold trait-row main-trait">
+                            <div>
+                                <p data-i18n="label.intellect">Intelecto</p>
+                            </div>
+                            <div>
+                                <output id="trait-intellect-value">2</output>
+                            </div>
+                            <div>
+                                <output id="trait-intellect-modifier">-2</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-gold trait-row main-trait">
+                            <div>
+                                <p data-i18n="label.will">Vontade</p>
+                            </div>
+                            <div>
+                                <output id="trait-will-value">2</output>
+                            </div>
+                            <div>
+                                <output id="trait-will-modifier">-2</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-green trait-row main-trait">
+                            <div>
+                                <p data-i18n="label.display">Aparência</p>
+                            </div>
+                            <div>
+                                <output id="trait-display-value">2</output>
+                            </div>
+                            <div>
+                                <output id="trait-display-modifier">-2</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-green trait-row main-trait">
+                            <div>
+                                <p data-i18n="label.charm">Charme</p>
+                            </div>
+                            <div>
+                                <output id="trait-charm-value">2</output>
+                            </div>
+                            <div>
+                                <output id="trait-charm-modifier">-2</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-blue trait-row subtrait group-start">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-speed" name="subtrait-speed" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.speed" for="subtrait-speed" id="subtrait-speed-label">Velocidade</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-speed-value" name="subtrait-speed-value" type="number" value="1" aria-labelledby="subtrait-speed-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-speed-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-blue trait-row subtrait">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-dexterity" name="subtrait-dexterity" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.dexterity" for="subtrait-dexterity" id="subtrait-dexterity-label">Destreza</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-dexterity-value" name="subtrait-dexterity-value" type="number" value="1" aria-labelledby="subtrait-dexterity-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-dexterity-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-blue trait-row subtrait">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-power" name="subtrait-power" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.power" for="subtrait-power" id="subtrait-power-label">Poder</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-power-value" name="subtrait-power-value" type="number" value="1" aria-labelledby="subtrait-power-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-power-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-blue trait-row subtrait">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-fortitude" name="subtrait-fortitude" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.fortitude" for="subtrait-fortitude" id="subtrait-fortitude-label">Fortitude</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-fortitude-value" name="subtrait-fortitude-value" type="number" value="1" aria-labelledby="subtrait-fortitude-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-fortitude-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-gold trait-row subtrait group-start">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-engineering" name="subtrait-engineering" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.engineering" for="subtrait-engineering" id="subtrait-engineering-label">Engenhosidade</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-engineering-value" name="subtrait-engineering-value" type="number" value="1" aria-labelledby="subtrait-engineering-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-engineering-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-gold trait-row subtrait">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-memory" name="subtrait-memory" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.memory" for="subtrait-memory" id="subtrait-memory-label">Memória</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-memory-value" name="subtrait-memory-value" type="number" value="1" aria-labelledby="subtrait-memory-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-memory-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-gold trait-row subtrait">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-resolve" name="subtrait-resolve" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.resolve" for="subtrait-resolve" id="subtrait-resolve-label">Determinação</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-resolve-value" name="subtrait-resolve-value" type="number" value="1" aria-labelledby="subtrait-resolve-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-resolve-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-gold trait-row subtrait">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-awareness" name="subtrait-awareness" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.awareness" for="subtrait-awareness" id="subtrait-awareness-label">Perceção</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-awareness-value" name="subtrait-awareness-value" type="number" value="1" aria-labelledby="subtrait-awareness-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-awareness-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-green trait-row subtrait group-start">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-portrayal" name="subtrait-portrayal" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.portrayal" for="subtrait-portrayal" id="subtrait-portrayal-label">Porte</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-portrayal-value" name="subtrait-portrayal-value" type="number" value="1" aria-labelledby="subtrait-portrayal-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-portrayal-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-green trait-row subtrait">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-stunt" name="subtrait-stunt" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.stunt" for="subtrait-stunt" id="subtrait-stunt-label">Façanha</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-stunt-value" name="subtrait-stunt-value" type="number" value="1" aria-labelledby="subtrait-stunt-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-stunt-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-green trait-row subtrait">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-appeal" name="subtrait-appeal" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.appeal" for="subtrait-appeal" id="subtrait-appeal-label">Beleza</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-appeal-value" name="subtrait-appeal-value" type="number" value="1" aria-labelledby="subtrait-appeal-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-appeal-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="color-theme-green trait-row subtrait">
+                            <div>
+                                <div class="checkbox-row">
+                                    <input class="checkbox-input" id="subtrait-language" name="subtrait-language" type="checkbox">
+                                    <label class="checkbox-label" data-i18n="label.language" for="subtrait-language" id="subtrait-language-label">Linguagem</label>
+                                </div>
+                            </div>
+                            <div>
+                                <input max="100" min="1" id="subtrait-language-value" name="subtrait-language-value" type="number" value="1" aria-labelledby="subtrait-language-label">
+                            </div>
+                            <div>
+                                <output id="subtrait-language-modifier">-3</output>
+                            </div>
+                        </div>
+                        <div class="trait-row trait-total">
+                            <div>
+                                <output id="max-trait-value">27</output>
+                                <p data-i18n="label.maxtrait">Total</p>
+                            </div>
+                            <div>
+                                <output id="used-trait-value">12</output>
+                                <p data-i18n="label.usedtrait">Atual</p>
+                            </div>
+                            <div>
+                                <input id="trait-bonus" max="100" min="0" type="number" value="0">
+                                <label data-i18n="label.bonustrait" for="trait-bonus">Bonus</label>
+                            </div>
+                        </div>
+                    </section>
                 </div>
-                <div class="row text-center text-bg-primary d-flex d-xl-flex flex-row justify-content-evenly align-content-center justify-content-xl-start" style="padding-top: 0px;margin-top: 14px;">
-                    <div class="col-6 col-xl-6 text-bg-primary"><input type="number" style="margin-left: 0px;padding-left: 0px;padding-top: 0px;margin-bottom: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-top: 1px;" max="100000" min="0" value="10" name="SHP Atual"></div>
-                    <div class="col-6 text-bg-primary">
-                        <p id="maxSHP" style="padding-top: 0px;padding-bottom: 0px;margin-top: 2px;margin-bottom: 4px;">SHP Max: 10</p>
-                    </div>
-                </div>
-                <div class="row text-center text-bg-secondary d-flex d-xl-flex flex-row justify-content-evenly align-content-center justify-content-xl-start" style="padding-top: 0px;margin-top: 14px;">
-                    <div class="col-6 col-xl-6 text-bg-secondary"><input type="number" style="margin-left: 0px;padding-left: 0px;padding-top: 0px;margin-bottom: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-top: 1px;" max="100000" min="0" value="10" name="Stam Atual"></div>
-                    <div class="col-6 text-bg-secondary">
-                        <p id="maxSTAM" style="padding-top: 0px;padding-bottom: 0px;margin-top: 2px;margin-bottom: 4px;">Stamina Max: 10</p>
-                    </div>
-                </div>
-                <div class="row text-center text-bg-success d-flex d-xl-flex flex-row justify-content-evenly align-content-center justify-content-xl-start" style="padding-top: 0px;margin-top: 14px;">
-                    <div class="col-6 col-xl-6 text-bg-success"><input type="number" style="margin-left: 0px;padding-left: 0px;padding-top: 0px;margin-bottom: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-top: 1px;" max="100000" min="0" value="10" name="DHP Atual"></div>
-                    <div class="col-6 text-bg-success">
-                        <p id="maxDHP" style="padding-top: 0px;padding-bottom: 0px;margin-top: 2px;margin-bottom: 4px;">DHP Max: 10</p>
-                    </div>
-                </div>
-                <div class="row gx-0 gy-0 row-cols-5 text-bg-dark justify-content-center align-items-center" style="margin-top: 14px;margin-bottom: 0px;margin-left: -12px;margin-right: -12px;padding-bottom: 10px;">
-                    <div class="col-12">
-                        <p class="fs-5 fw-bold text-center text-light" style="margin-bottom: 14px;">Defesas</p>
-                    </div>
-                    <div class="col text-center">
-                        <p class="text-center text-light">Gelo</p>
-                        <p id="geloResFinal" class="fs-4 fw-bold text-center text-light">1</p><input id="geloResBonus" class="form-control-sm" type="number" style="margin-left: 0px;padding-left: 0px;padding-top: 0px;margin-bottom: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-top: 1px;" max="100" min="0" value="0" name="Bonus Gelo">
-                    </div>
-                    <div class="col text-center">
-                        <p class="text-center text-light">Choque</p>
-                        <p id="choqueResFinal" class="fs-4 fw-bold text-center text-light">1</p><input id="choqueResBonus" class="form-control-sm" type="number" style="margin-left: 0px;padding-left: 0px;padding-top: 0px;margin-bottom: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-top: 1px;" max="100" min="0" value="0" name="Bonus Choque">
-                    </div>
-                    <div class="col text-center">
-                        <p class="text-center text-light">Fogo</p>
-                        <p id="fogoResFinal" class="fs-4 fw-bold text-center text-light">1</p><input id="fogoResBonus" class="form-control-sm" type="number" style="margin-left: 0px;padding-left: 0px;padding-top: 0px;margin-bottom: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-top: 1px;" max="100" min="0" value="0" name="Bonus Fogo">
-                    </div>
-                    <div class="col text-center">
-                        <p class="text-center text-light">Físico</p>
-                        <p id="fisicoResFinal" class="fs-4 fw-bold text-center text-light">1</p><input id="fisicoResBonus" class="form-control-sm" type="number" style="margin-left: 0px;padding-left: 0px;padding-top: 0px;margin-bottom: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-top: 1px;" max="100" min="0" value="0" name="Bonus Físico">
-                    </div>
-                    <div class="col text-center">
-                        <p class="text-center text-light">Mente</p>
-                        <p id="menteResFinal" class="fs-4 fw-bold text-center text-light">1</p><input id="menteResBonus" class="form-control-sm" type="number" style="margin-left: 0px;padding-left: 0px;padding-top: 0px;margin-bottom: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-top: 1px;" max="100" min="0" value="0" name="Bonus Mente">
-                    </div>
-                </div>
-                <div class="row row-cols-3 text-center text-bg-warning d-flex d-xl-flex flex-row justify-content-evenly align-content-center justify-content-xl-start" style="padding-top: 0px;margin-top: 14px;">
-                    <div class="col text-bg-dark">
-                        <p class="text-light" style="padding-top: 0px;padding-bottom: 0px;margin-bottom: 0px;margin-top: 4px;">Bloqueio</p>
-                    </div>
-                    <div class="col text-bg-dark">
-                        <p id="blockFinal" class="text-light" style="padding-bottom: 0px;padding-top: 0px;margin-top: 4px;margin-bottom: 0px;">0d4</p>
-                    </div>
-                    <div class="col text-bg-dark"><input id="blockBonus" type="number" style="margin-left: 0px;padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;padding-top: 0px;margin-top: 3px;margin-bottom: 4px;" max="100" min="0" value="0" name="Block Bonus"></div>
-                </div>
-                <div class="row row-cols-3 text-center text-bg-warning d-flex d-xl-flex flex-row justify-content-evenly align-content-center justify-content-xl-start" style="padding-top: 0px;margin-top: 0px;">
-                    <div class="col text-bg-dark">
-                        <p class="text-light" style="padding-top: 0px;padding-bottom: 0px;margin-bottom: 4px;margin-top: 4px;">Esquiva</p>
-                    </div>
-                    <div class="col text-bg-dark">
-                        <p id="dodgeFinal" class="text-light" style="padding-top: 0px;padding-bottom: 0px;margin-bottom: 4px;margin-top: 4px;">0d12</p>
-                    </div>
-                    <div class="col text-bg-dark"><input id="dodgeBonus" type="number" style="margin-left: 0px;padding-left: 0px;padding-top: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-top: 4px;margin-bottom: 4px;" max="100" min="0" value="0" name="Dodge Bonus"></div>
-                </div>
-                <div class="row text-center" style="margin-top: 14px;">
-                    <div class="col offset-0 text-center justify-content-evenly"><button class="btn btn-danger link-light" type="button" style="margin-right: 30px;" onclick="saveData()">Save</button> <button class="btn btn-danger link-light" type="button" onclick="loadData()">Load</button><input type="file" id="fileInput" accept=".json" hidden></div>
-                </div>
-            </div>
-            <div class="col-md-4" style="padding-left: 25px;padding-right: 13px;">
-                <div class="row">
-                    <div class="col">
-                        <p class="fs-5 fw-bold text-start text-light" style="margin-bottom: 8px;margin-top: 8px;">Traço/Sub</p>
-                    </div>
-                    <div class="col fs-5 fw-bold text-light">
-                        <p class="fs-5 fw-bold text-center text-light" style="margin-top: 8px;margin-bottom: 8px;">Valor</p>
-                    </div>
-                    <div class="col fs-5 fw-bold text-light">
-                        <p class="fs-5 fw-bold text-end text-light" style="margin-bottom: 8px;margin-top: 8px;">Mod</p>
-                    </div>
-                </div>
-                <div class="row text-light text-bg-primary">
-                    <div class="col text-light">
-                        <p class="fs-6 fw-semibold text-light" style="margin-bottom: 8px;margin-top: 8px;">Agilidade</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="valAgi" class="fs-6 fw-semibold text-center text-light" style="margin-bottom: 8px;margin-top: 8px;">2</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="modAgi" class="fs-6 fw-semibold text-end text-light" style="margin-bottom: 8px;margin-top: 8px;">-2</p>
-                    </div>
-                </div>
-                <div class="row text-light text-bg-primary">
-                    <div class="col text-light">
-                        <p class="fs-6 fw-semibold text-light" style="margin-bottom: 8px;margin-top: 8px;">Força</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="valFor" class="fs-6 fw-semibold text-center text-light" style="margin-bottom: 8px;margin-top: 8px;">2</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="modFor" class="fs-6 fw-semibold text-end text-light" style="margin-bottom: 8px;margin-top: 8px;">-2</p>
-                    </div>
-                </div>
-                <div class="row text-light text-bg-secondary">
-                    <div class="col text-light">
-                        <p class="fs-6 fw-semibold text-light" style="margin-bottom: 8px;margin-top: 8px;">Intelecto</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="valInt" class="fs-6 fw-semibold text-center text-light" style="margin-bottom: 8px;margin-top: 8px;">2</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="modInt" class="fs-6 fw-semibold text-end text-light" style="margin-bottom: 8px;margin-top: 8px;">-2</p>
-                    </div>
-                </div>
-                <div class="row text-light text-bg-secondary">
-                    <div class="col text-light">
-                        <p class="fs-6 fw-semibold text-light" style="margin-bottom: 8px;margin-top: 8px;">Vontade</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="valVon" class="fs-6 fw-semibold text-center text-light" style="margin-bottom: 8px;margin-top: 8px;">2</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="modVon" class="fs-6 fw-semibold text-end text-light" style="margin-bottom: 8px;margin-top: 8px;">-2</p>
-                    </div>
-                </div>
-                <div class="row text-light text-bg-success">
-                    <div class="col text-light">
-                        <p class="fs-6 fw-semibold text-light" style="margin-bottom: 8px;margin-top: 8px;">Aparência</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="valApa" class="fs-6 fw-semibold text-center text-light" style="margin-bottom: 8px;margin-top: 8px;">2</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="modApa" class="fs-6 fw-semibold text-end text-light" style="margin-bottom: 8px;margin-top: 8px;">-2</p>
-                    </div>
-                </div>
-                <div class="row text-light text-bg-success" style="margin-bottom: 8px;">
-                    <div class="col text-light">
-                        <p class="fs-6 fw-semibold text-light" style="margin-bottom: 8px;margin-top: 8px;">Charme</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="valCha" class="fs-6 fw-semibold text-center text-light" style="margin-bottom: 8px;margin-top: 8px;">2</p>
-                    </div>
-                    <div class="col text-light">
-                        <p id="modCha" class="fs-6 fw-semibold text-end text-light" style="margin-bottom: 8px;margin-top: 8px;">-2</p>
-                    </div>
-                </div>
-                <div class="row text-bg-primary">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftVel" name="GiftVel"><label class="form-check-label" for="formCheck-1">Velocidade</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusVel"></div>
-                    <div class="col-3">
-                        <p id="modVel" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-primary">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftDes" name="GiftDes"><label class="form-check-label" for="formCheck-7">Destreza</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusDes"></div>
-                    <div class="col-3">
-                        <p id="modDes" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-primary">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftPoder" name="GiftPoder"><label class="form-check-label" for="formCheck-6">Poder</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusPoder"></div>
-                    <div class="col-3">
-                        <p id="modPoder" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-primary">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftFort" name="GiftFort"><label class="form-check-label" for="formCheck-5">Fortitude</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusFort"></div>
-                    <div class="col-3">
-                        <p id="modFort" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-secondary">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftEng" name="GiftEng"><label class="form-check-label" for="formCheck-4">Engenhosidade</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusEng"></div>
-                    <div class="col-3">
-                        <p id="modEng" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-secondary">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftMem" name="GiftMem"><label class="form-check-label" for="formCheck-8">Memória</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusMem"></div>
-                    <div class="col-3">
-                        <p id="modMem" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-secondary">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftDeter" name="GiftDeter"><label class="form-check-label" for="formCheck-3">Determinação</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusDeter"></div>
-                    <div class="col-3">
-                        <p id="modDeter" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-secondary">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftPerce" name="GiftPerce"><label class="form-check-label" for="formCheck-2">Perceção</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusPerce"></div>
-                    <div class="col-3">
-                        <p id="modPerce" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-success">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftPort" name="GiftPort"><label class="form-check-label" for="formCheck-9">Porte</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusPort"></div>
-                    <div class="col-3">
-                        <p id="modPort" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-success">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftFac" name="GiftFac"><label class="form-check-label" for="formCheck-12">Façanha</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusFac"></div>
-                    <div class="col-3">
-                        <p id="modFac" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-success">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftBel" name="GiftBel"><label class="form-check-label" for="formCheck-11">Beleza</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusBel"></div>
-                    <div class="col-3">
-                        <p id="modBel" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row text-bg-success">
-                    <div class="col">
-                        <div class="form-check" style="margin-top: 8px;"><input class="form-check-input" type="checkbox" id="GiftLing" name="GiftLing"><label class="form-check-label" for="formCheck-10">Linguagem</label></div>
-                    </div>
-                    <div class="col-3 text-center"><input type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 6px;" max="100" min="1" value="1" name="BonusLing"></div>
-                    <div class="col-3">
-                        <p id="modLing" class="text-end" style="margin-bottom: 8px;margin-top: 8px;">-3</p>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col">
-                        <p id="maxTraitValue" class="fs-5 fw-bold text-start text-light" style="margin-bottom: 1px;margin-top: 4px;">27</p>
-                        <p class="fs-6 fw-light text-start text-light" style="margin-top: 0px;margin-bottom: 0px;">Total</p>
-                    </div>
-                    <div class="col-3 fs-5 fw-bold text-light">
-                        <p id="currentTraitValue" class="fs-5 fw-bold text-center text-light" style="margin-bottom: 1px;margin-top: 4px;">12</p>
-                        <p class="fs-6 fw-light text-center text-light" style="margin-top: 0px;margin-bottom: 0px;">Atual</p>
-                    </div>
-                    <div class="col-3 fs-5 fw-bold text-end text-light"><input id="traitBonus" class="form-control-sm" type="number" style="padding-left: 0px;padding-bottom: 0px;padding-right: 0px;margin-right: 0px;margin-bottom: 0px;margin-left: 0px;padding-top: 0px;margin-top: 4px;" max="100" min="0" value="0">
-                        <p class="fs-6 fw-light text-end text-light" style="margin-top: 0px;padding-bottom: 0px;margin-bottom: 0px;">Bonus</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4" style="padding-left: 0px;"><textarea id="annotattions" class="bg-dark form-control-sm" style="margin-top: 46px;padding-left: 28px;margin-left: 15px;padding-right: 185px;padding-bottom: 676px;margin-right: 2px;" name="Notes" placeholder="Notas" spellcheck="true" wrap="soft" autocomplete="off" data-bs-theme="dark"></textarea><p class="language-hint">Click on the website's logo to change the language to english</p> </div>
+                <!-- Notes -->
+                <section class="panel notes-panel">
+                    <h2 class="section-title" data-i18n="label.notes" id="notes-title">Notas</h2>
+                    <textarea autocomplete="off" id="notes" name="notes" placeholder="Notas" spellcheck="true" wrap="soft" aria-labelledby="notes-title"></textarea>
+                </section>
+            </main>
+            <!-- Footer -->
+            <footer class="sheet-footer">
+                <span class="footer-item">made by <a href="https://actuallylinkhe.neocities.org/" id="creator-link">ActuallyLinkhe</a></span>
+                <span class="footer-separator" aria-hidden="true"> - </span>
+                <span class="footer-item">version <span id="sheet-version">0.0.0</span></span>
+                <span class="footer-separator" aria-hidden="true"> - </span>
+                <span class="footer-item">last updated <a href="https://github.com/ActuallyLinkhe/utopiaSheet/" id="display-date">unavailable</a></span>
+                <span class="footer-separator" aria-hidden="true"> - </span>
+                <span class="footer-item"><a href="https://github.com/ActuallyLinkhe/utopiaSheet/issues">report issues here</a></span>
+            </footer>
         </div>
-    </div>
-    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-    
-</body>
-
+        <!-- Custom race dialog -->
+        <dialog id="custom-race-dialog" data-nosnippet aria-labelledby="custom-race-title">
+            <form id="custom-race-form">
+                <h2 data-i18n="customrace.title" id="custom-race-title">Custom race</h2>
+                <div id="custom-race-fields"></div>
+                <fieldset>
+                    <legend data-i18n="customrace.traits">Default subtraits</legend>
+                    <div id="custom-race-subtraits"></div>
+                </fieldset>
+                <div class="custom-actions">
+                    <button data-i18n="customrace.cancel" id="custom-race-cancel" type="button">Cancel</button>
+                    <button data-i18n="customrace.apply" type="submit">Apply</button>
+                </div>
+            </form>
+        </dialog>
+        <!-- One-time rework notice -->
+        <dialog id="rework-notice" data-nosnippet aria-labelledby="rework-notice-title">
+            <form method="dialog">
+                <div class="rework-notice-heading">
+                    <h2 id="rework-notice-title" data-i18n="notice.title">utopiaSheet just went through some major reworks!</h2>
+                </div>
+                <p data-i18n="notice.question">Did you use either of these previous versions?</p>
+                <div class="rework-notice-images">
+                    <img src="assets/img/legacy-version-1.webp" alt="" width="1348" height="940">
+                    <img src="assets/img/legacy-version-2.webp" alt="" width="1348" height="940">
+                </div>
+                <p data-i18n="notice.warning">A large portion of the website's code has been refactored. Character data stored in your browser that wasn't backed up locally could be at risk of being lost.</p>
+                <p data-i18n="notice.portuguese">If you used the Portuguese version, your character data should already be displaying correctly.</p>
+                <p><span data-i18n="notice.english">If you used the English version, please</span> <a href="english.html" data-i18n="notice.link">head here</a> <span data-i18n="notice.recover">to download your old save file. After downloading it, import it here using the Load button, then save it again to ensure it uses the new save format.</span></p>
+                <div class="rework-notice-actions">
+                    <button type="submit" data-i18n="notice.dismiss" autofocus>Dismiss</button>
+                </div>
+            </form>
+        </dialog>
+        <script src="assets/scripts/main-sheet.js?v=11" type="module"></script>
+        <script src="assets/scripts/main-last-updated.js?v=11" type="module"></script>
+    </body>
 </html>

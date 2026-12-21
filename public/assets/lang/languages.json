@@ -1,0 +1,12 @@
+[
+    {
+        "id": "pt-BR",
+        "name": "Português",
+        "file": "pt-BR.json"
+    },
+    {
+        "id": "en",
+        "name": "English",
+        "file": "en.json"
+    }
+]

@@ -1,0 +1,214 @@
+[
+    {
+        "id": "custom",
+        "group": null,
+        "block": "0d4",
+        "dodge": "0d12",
+        "constitution": 0,
+        "effervescence": 0,
+        "endurance": 0,
+        "defaultSubtraits": []
+    },
+    {
+        "id": "human",
+        "group": null,
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 4,
+        "effervescence": 5,
+        "endurance": 3,
+        "defaultSubtraits": []
+    },
+    {
+        "id": "automaton",
+        "group": null,
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 7,
+        "effervescence": 4,
+        "endurance": 3,
+        "defaultSubtraits": []
+    },
+    {
+        "id": "copperdwarf",
+        "group": "group.dwarves",
+        "block": "3d4",
+        "dodge": "1d12",
+        "constitution": 4,
+        "effervescence": 6,
+        "endurance": 3,
+        "defaultSubtraits": [
+            "subtrait-engineering",
+            "subtrait-memory",
+            "subtrait-resolve"
+        ]
+    },
+    {
+        "id": "irondwarf",
+        "group": "group.dwarves",
+        "block": "3d4",
+        "dodge": "1d12",
+        "constitution": 4,
+        "effervescence": 6,
+        "endurance": 3,
+        "defaultSubtraits": [
+            "subtrait-memory",
+            "subtrait-resolve",
+            "subtrait-awareness"
+        ]
+    },
+    {
+        "id": "biotechcyborg",
+        "group": "group.cyborgs",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 4,
+        "effervescence": 5,
+        "endurance": 3,
+        "defaultSubtraits": [
+            "subtrait-engineering",
+            "subtrait-memory",
+            "subtrait-awareness"
+        ]
+    },
+    {
+        "id": "cyberneticcyborg",
+        "group": "group.cyborgs",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 4,
+        "effervescence": 5,
+        "endurance": 3,
+        "defaultSubtraits": [
+            "subtrait-power",
+            "subtrait-engineering",
+            "subtrait-memory"
+        ]
+    },
+    {
+        "id": "regaloxtus",
+        "group": "group.oxti",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 4,
+        "effervescence": 4,
+        "endurance": 3,
+        "defaultSubtraits": [
+            "subtrait-memory",
+            "subtrait-portrayal",
+            "subtrait-appeal"
+        ]
+    },
+    {
+        "id": "brazenoxtus",
+        "group": "group.oxti",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 4,
+        "effervescence": 4,
+        "endurance": 3,
+        "defaultSubtraits": [
+            "subtrait-power",
+            "subtrait-memory",
+            "subtrait-portrayal"
+        ]
+    },
+    {
+        "id": "astuteoxtus",
+        "group": "group.oxti",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 4,
+        "effervescence": 4,
+        "endurance": 3,
+        "defaultSubtraits": [
+            "subtrait-engineering",
+            "subtrait-memory",
+            "subtrait-portrayal"
+        ]
+    },
+    {
+        "id": "solarelf",
+        "group": "group.elves",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 3,
+        "effervescence": 7,
+        "endurance": 2,
+        "defaultSubtraits": [
+            "subtrait-speed",
+            "subtrait-portrayal",
+            "subtrait-stunt"
+        ]
+    },
+    {
+        "id": "lunarelf",
+        "group": "group.elves",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 3,
+        "effervescence": 7,
+        "endurance": 2,
+        "defaultSubtraits": [
+            "subtrait-speed",
+            "subtrait-portrayal",
+            "subtrait-appeal"
+        ]
+    },
+    {
+        "id": "twilightelf",
+        "group": "group.elves",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 3,
+        "effervescence": 7,
+        "endurance": 2,
+        "defaultSubtraits": [
+            "subtrait-speed",
+            "subtrait-portrayal",
+            "subtrait-language"
+        ]
+    },
+    {
+        "id": "angeliccambion",
+        "group": "group.cambions",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 4,
+        "effervescence": 6,
+        "endurance": 2,
+        "defaultSubtraits": [
+            "subtrait-power",
+            "subtrait-stunt",
+            "subtrait-appeal"
+        ]
+    },
+    {
+        "id": "demoniccambion",
+        "group": "group.cambions",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 4,
+        "effervescence": 6,
+        "endurance": 2,
+        "defaultSubtraits": [
+            "subtrait-power",
+            "subtrait-portrayal",
+            "subtrait-appeal"
+        ]
+    },
+    {
+        "id": "eldritchcambion",
+        "group": "group.cambions",
+        "block": "2d4",
+        "dodge": "2d12",
+        "constitution": 4,
+        "effervescence": 6,
+        "endurance": 2,
+        "defaultSubtraits": [
+            "subtrait-power",
+            "subtrait-memory",
+            "subtrait-appeal"
+        ]
+    }
+]

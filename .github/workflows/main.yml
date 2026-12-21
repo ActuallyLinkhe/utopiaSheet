@@ -1,23 +1,39 @@
 name: Deploy to neocities
 
 on:
-  push:
-    branches:
-      - main
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      commit:
+        required: true
+        type: string
+    secrets:
+      NEOCITIES_API_KEY:
+        required: true
+
+permissions:
+  contents: read
 
 concurrency:
   group: deploy-to-neocities
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v3
-    - name: Deploy to neocities
-      uses: bcomnes/deploy-to-neocities@v1
-      with:
-        api_token: ${{ secrets.NEOCITIES_API_KEY }}
-        cleanup: false
-        dist_dir: public
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+      - name: Set website version
+        env:
+          WEBSITE_VERSION: ${{ inputs.version }}
+        run: python3 .github/scripts/stamp-version.py "$WEBSITE_VERSION"
+      - name: Deploy to neocities
+        uses: bcomnes/deploy-to-neocities@v1
+        with:
+          api_token: ${{ secrets.NEOCITIES_API_KEY }}
+          cleanup: false
+          dist_dir: public
